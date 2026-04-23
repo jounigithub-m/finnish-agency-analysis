@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Router, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 
 // Get base path from import.meta.env or default to root
@@ -14,6 +15,7 @@ function AppRouter() {
     <Router base={basePath}>
       <Switch>
         <Route path={"/"} component={Home} />
+        <Route path={"/dashboard"} component={Dashboard} />
         <Route path={"/404"} component={NotFound} />
         {/* Final fallback route */}
         <Route component={NotFound} />
